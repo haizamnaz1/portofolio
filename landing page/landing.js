@@ -6,7 +6,7 @@ function randomPositionItems(container) {
     const items = container.querySelectorAll('.svg-item');
     const containerWidth = container.offsetWidth;
     const containerHeight = container.offsetHeight;
-    const itemSize = 140; // Fixed item size
+    const itemSize = 180; // Updated item size
     
     const positions = [];
     
@@ -22,7 +22,7 @@ function randomPositionItems(container) {
             let overlaps = false;
             for (let pos of positions) {
                 const distance = Math.sqrt(Math.pow(x - pos.x, 2) + Math.pow(y - pos.y, 2));
-                if (distance < itemSize + 20) { // 20px minimum spacing
+                if (distance < itemSize + 30) { // 30px minimum spacing
                     overlaps = true;
                     break;
                 }
@@ -175,17 +175,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Parallax effect for signature
-    gsap.to('.signature-header', {
-        y: 100,
-        opacity: 0.1,
-        scrollTrigger: {
-            trigger: 'body',
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 1
-        }
-    });
+    // Parallax effect for signature - REMOVED (keep it still)
+    // No parallax animation for HN signature
 
     // Section transitions - faster fade
     const sectionsWithTitles = [
