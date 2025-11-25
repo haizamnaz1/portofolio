@@ -93,6 +93,31 @@ body {
     line-height: 1.1;
     opacity: 0;
     animation: fadeInUp 0.8s ease forwards 0.2s;
+    position: relative;
+}
+
+.animated-dot {
+    display: inline-block;
+    font-size: inherit;
+    color: var(--main-color);
+    position: relative;
+    transition: opacity 0.3s;
+}
+
+.animated-dot.hide {
+    opacity: 0;
+}
+
+.floating-dot {
+    position: fixed;
+    font-size: 80px;
+    font-weight: 700;
+    color: var(--main-color);
+    pointer-events: none;
+    z-index: 999;
+    line-height: 1;
+    opacity: 0;
+    transition: opacity 0.3s;
 }
 
 .highlight {
@@ -123,6 +148,13 @@ body {
     margin-bottom: 60px;
     text-align: center;
     opacity: 0;
+    overflow: hidden;
+}
+
+.section-title .char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(100px);
 }
 
 /* SVG Grid */
@@ -139,10 +171,13 @@ body {
 
 .svg-item {
     width: 180px;
-    height: 180px;
     cursor: pointer;
     transition: var(--transition);
     opacity: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
 }
 
 .svg-item:hover {
@@ -151,13 +186,17 @@ body {
 }
 
 .placeholder-svg {
-    width: 100%;
-    height: auto;
-    transition: var(--transition);
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
 }
 
-.svg-item:hover .placeholder-svg {
-    filter: drop-shadow(0 10px 20px rgba(48, 14, 69, 0.2));
+.item-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--main-color);
+    text-align: center;
+    margin: 0;
 }
 
 /* Section Humor */
@@ -179,7 +218,9 @@ body {
 }
 
 .back-to-top {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 18px;
     color: var(--main-color);
     text-decoration: none;
@@ -188,6 +229,13 @@ body {
     border: 2px solid var(--main-color);
     border-radius: 30px;
     transition: var(--transition);
+}
+
+.dot-placeholder {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
 }
 
 .back-to-top:hover {
@@ -253,7 +301,15 @@ body {
     
     .svg-item {
         width: 120px;
+    }
+    
+    .placeholder-svg {
+        width: 120px;
         height: 120px;
+    }
+    
+    .item-label {
+        font-size: 14px;
     }
     
     .section-title {

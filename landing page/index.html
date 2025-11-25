@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MotionPathPlugin.min.js"></script>
     <link rel="stylesheet" href="landing.css">
     <link rel="icon" type="image/x-icon" href="../images/favicon/favicon.png">
 </head>
@@ -23,7 +24,7 @@
         <div class="container">
             <div class="hero-content">
                 <h1 class="hero-title">
-                    Hi! I'm <span class="highlight">Haizam Nazreen</span>.
+                    Hi! I'm <span class="highlight">Haizam Nazreen</span><span class="animated-dot">.</span>
                 </h1>
                 <p class="hero-description">An aspired and emerging website designer.</p>
                 <a href="#about" class="click-me-cta">About me ↗</a>
@@ -43,42 +44,24 @@
             <div class="svg-grid">
                 <!-- Technical Skills -->
                 <div class="svg-item" data-skill="html">
-                    <svg viewBox="0 0 120 120" class="placeholder-svg">
-                        <rect x="20" y="20" width="80" height="80" rx="10" fill="#300e45" opacity="0.1"/>
-                        <text x="60" y="65" text-anchor="middle" fill="#300e45" font-size="12" font-weight="600">HTML</text>
-                    </svg>
+                    <img src="../images/skills/html.png" alt="HTML" class="placeholder-svg">
+                    <p class="item-label">HTML</p>
                 </div>
                 <div class="svg-item" data-skill="css">
-                    <svg viewBox="0 0 120 120" class="placeholder-svg">
-                        <rect x="20" y="20" width="80" height="80" rx="10" fill="#300e45" opacity="0.1"/>
-                        <text x="60" y="65" text-anchor="middle" fill="#300e45" font-size="12" font-weight="600">CSS</text>
-                    </svg>
+                    <img src="../images/skills/css.png" alt="CSS" class="placeholder-svg">
+                    <p class="item-label">CSS</p>
                 </div>
                 <div class="svg-item" data-skill="javascript">
-                    <svg viewBox="0 0 120 120" class="placeholder-svg">
-                        <rect x="20" y="20" width="80" height="80" rx="10" fill="#300e45" opacity="0.1"/>
-                        <text x="60" y="65" text-anchor="middle" fill="#300e45" font-size="12" font-weight="600">JavaScript</text>
-                    </svg>
-                </div>
-                <div class="svg-item" data-skill="react">
-                    <svg viewBox="0 0 120 120" class="placeholder-svg">
-                        <rect x="20" y="20" width="80" height="80" rx="10" fill="#300e45" opacity="0.1"/>
-                        <text x="60" y="65" text-anchor="middle" fill="#300e45" font-size="12" font-weight="600">React</text>
-                    </svg>
-                </div>
-                <!-- Soft Skills -->
-                <div class="svg-item" data-skill="communication">
-                    <svg viewBox="0 0 120 120" class="placeholder-svg">
-                        <circle cx="60" cy="60" r="40" fill="#300e45" opacity="0.1"/>
-                        <text x="60" y="55" text-anchor="middle" fill="#300e45" font-size="10" font-weight="600">Communi-</text>
-                        <text x="60" y="68" text-anchor="middle" fill="#300e45" font-size="10" font-weight="600">cation</text>
-                    </svg>
+                    <img src="../images/skills/js.png" alt="JavaScript" class="placeholder-svg">
+                    <p class="item-label">JavaScript</p>
                 </div>
                 <div class="svg-item" data-skill="creativity">
-                    <svg viewBox="0 0 120 120" class="placeholder-svg">
-                        <circle cx="60" cy="60" r="40" fill="#300e45" opacity="0.1"/>
-                        <text x="60" y="65" text-anchor="middle" fill="#300e45" font-size="10" font-weight="600">Creativity</text>
-                    </svg>
+                    <img src="../images/skills/creativity.png" alt="Creativity" class="placeholder-svg">
+                    <p class="item-label">Creativity</p>
+                </div>
+                <div class="svg-item" data-skill="teamwork">
+                    <img src="../images/skills/team work.png" alt="Team Work" class="placeholder-svg">
+                    <p class="item-label">Team Work</p>
                 </div>
             </div>
         </div>
@@ -89,26 +72,21 @@
         <div class="container">
             <h2 class="section-title">Projects</h2>
             <div class="svg-grid">
-                <div class="svg-item" data-project="assignment1">
-                    <svg viewBox="0 0 120 120" class="placeholder-svg">
-                        <polygon points="60,20 100,100 20,100" fill="#300e45" opacity="0.1"/>
-                        <text x="60" y="75" text-anchor="middle" fill="#300e45" font-size="10" font-weight="600">Assignment</text>
-                        <text x="60" y="88" text-anchor="middle" fill="#300e45" font-size="10" font-weight="600">Project 1</text>
-                    </svg>
+                <div class="svg-item" data-project="calculator">
+                    <img src="../images/projects/calculator.png" alt="Calculator Project" class="placeholder-svg">
+                    <p class="item-label">Calculator</p>
                 </div>
-                <div class="svg-item" data-project="personal1">
-                    <svg viewBox="0 0 120 120" class="placeholder-svg">
-                        <polygon points="60,20 100,100 20,100" fill="#300e45" opacity="0.1"/>
-                        <text x="60" y="75" text-anchor="middle" fill="#300e45" font-size="10" font-weight="600">Personal</text>
-                        <text x="60" y="88" text-anchor="middle" fill="#300e45" font-size="10" font-weight="600">Project 1</text>
-                    </svg>
+                <div class="svg-item" data-project="green-wellness">
+                    <img src="../images/projects/green-wellness.png" alt="Green Wellness" class="placeholder-svg">
+                    <p class="item-label">Green Wellness</p>
                 </div>
-                <div class="svg-item" data-project="personal2">
-                    <svg viewBox="0 0 120 120" class="placeholder-svg">
-                        <polygon points="60,20 100,100 20,100" fill="#300e45" opacity="0.1"/>
-                        <text x="60" y="75" text-anchor="middle" fill="#300e45" font-size="10" font-weight="600">Personal</text>
-                        <text x="60" y="88" text-anchor="middle" fill="#300e45" font-size="10" font-weight="600">Project 2</text>
-                    </svg>
+                <div class="svg-item" data-project="api">
+                    <img src="../images/projects/api.png" alt="API Project" class="placeholder-svg">
+                    <p class="item-label">API Project</p>
+                </div>
+                <div class="svg-item" data-project="lux-vista">
+                    <img src="../images/projects/lux-vista.png" alt="Lux Vista" class="placeholder-svg">
+                    <p class="item-label">Lux Vista</p>
                 </div>
             </div>
         </div>
@@ -124,6 +102,7 @@
                         <rect x="30" y="40" width="60" height="40" rx="5" fill="#300e45" opacity="0.1"/>
                         <text x="60" y="65" text-anchor="middle" fill="#300e45" font-size="11" font-weight="600">StriveBeam</text>
                     </svg>
+                    <p class="item-label">StriveBeam</p>
                 </div>
                 <div class="svg-item" data-work="placeholder">
                     <svg viewBox="0 0 120 120" class="placeholder-svg">
@@ -132,6 +111,7 @@
                         <text x="60" y="70" text-anchor="middle" fill="#300e45" font-size="9" font-weight="600">I can fill</text>
                         <text x="60" y="82" text-anchor="middle" fill="#300e45" font-size="9" font-weight="600">this up 😊</text>
                     </svg>
+                    <p class="item-label">Hire Me!</p>
                 </div>
             </div>
         </div>
@@ -143,22 +123,16 @@
             <h2 class="section-title">Contact Me</h2>
             <div class="svg-grid">
                 <div class="svg-item" data-contact="resume">
-                    <svg viewBox="0 0 120 120" class="placeholder-svg">
-                        <path d="M40 20 L80 20 L80 100 L40 100 Z" fill="#300e45" opacity="0.1"/>
-                        <text x="60" y="65" text-anchor="middle" fill="#300e45" font-size="11" font-weight="600">Resume</text>
-                    </svg>
-                </div>
-                <div class="svg-item" data-contact="gmail">
-                    <svg viewBox="0 0 120 120" class="placeholder-svg">
-                        <rect x="30" y="45" width="60" height="30" rx="5" fill="#300e45" opacity="0.1"/>
-                        <text x="60" y="65" text-anchor="middle" fill="#300e45" font-size="11" font-weight="600">Gmail</text>
-                    </svg>
+                    <img src="../images/contact/cv.png" alt="Resume" class="placeholder-svg">
+                    <p class="item-label">Resume</p>
                 </div>
                 <div class="svg-item" data-contact="download">
-                    <svg viewBox="0 0 120 120" class="placeholder-svg">
-                        <circle cx="60" cy="60" r="30" fill="#300e45" opacity="0.1"/>
-                        <text x="60" y="65" text-anchor="middle" fill="#300e45" font-size="10" font-weight="600">Download</text>
-                    </svg>
+                    <img src="../images/contact/downlaod.png" alt="Download" class="placeholder-svg">
+                    <p class="item-label">Download CV</p>
+                </div>
+                <div class="svg-item" data-contact="gmail">
+                    <img src="../images/contact/mail.png" alt="Email" class="placeholder-svg">
+                    <p class="item-label">Email Me</p>
                 </div>
             </div>
         </div>
@@ -166,7 +140,9 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <a href="#hero" class="back-to-top">Back to top ↑</a>
+        <a href="#hero" class="back-to-top">
+            <span class="dot-placeholder"></span>Back to top ↑
+        </a>
     </footer>
 
     <script src="landing.js"></script>
