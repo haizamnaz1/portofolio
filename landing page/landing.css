@@ -26,9 +26,8 @@ body {
 /* Signature Header */
 .signature-header {
     position: fixed;
-    top: 40px;
-    left: 50%;
-    transform: translateX(-50%);
+    top: 30px;
+    left: 30px;
     z-index: 1000;
     opacity: 0.3;
     transition: var(--transition);
@@ -39,10 +38,10 @@ body {
 }
 
 .signature {
-    font-size: 48px;
+    font-size: 32px;
     font-weight: 700;
     color: var(--main-color);
-    letter-spacing: -2px;
+    letter-spacing: -1px;
 }
 
 /* Section Layout */
