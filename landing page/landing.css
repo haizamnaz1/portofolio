@@ -127,15 +127,17 @@ body {
 
 /* SVG Grid */
 .svg-grid {
-    position: relative;
-    width: 100%;
-    max-width: 800px;
-    height: 500px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    max-width: 900px;
     margin: 0 auto;
+    padding: 0 20px;
 }
 
 .svg-item {
-    position: absolute;
     width: 180px;
     height: 180px;
     cursor: pointer;
@@ -245,7 +247,7 @@ body {
     }
     
     .svg-grid {
-        height: 400px;
+        gap: 30px;
         max-width: 100%;
     }
     

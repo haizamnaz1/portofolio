@@ -1,60 +1,8 @@
 // Initialize GSAP and ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
-// Function to randomly position SVG items
-function randomPositionItems(container) {
-    const items = container.querySelectorAll('.svg-item');
-    const containerWidth = container.offsetWidth;
-    const containerHeight = container.offsetHeight;
-    const itemSize = 180; // Updated item size
-    
-    const positions = [];
-    
-    items.forEach((item, index) => {
-        let attempts = 0;
-        let positioned = false;
-        
-        while (!positioned && attempts < 50) {
-            const x = Math.random() * (containerWidth - itemSize);
-            const y = Math.random() * (containerHeight - itemSize);
-            
-            // Check if position overlaps with existing items
-            let overlaps = false;
-            for (let pos of positions) {
-                const distance = Math.sqrt(Math.pow(x - pos.x, 2) + Math.pow(y - pos.y, 2));
-                if (distance < itemSize + 30) { // 30px minimum spacing
-                    overlaps = true;
-                    break;
-                }
-            }
-            
-            if (!overlaps) {
-                item.style.left = `${x}px`;
-                item.style.top = `${y}px`;
-                positions.push({ x, y });
-                positioned = true;
-            }
-            
-            attempts++;
-        }
-    });
-}
-
 // Wait for DOM to load
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // Position all SVG items randomly
-    const svgGrids = document.querySelectorAll('.svg-grid');
-    svgGrids.forEach(grid => {
-        randomPositionItems(grid);
-    });
-    
-    // Reposition on window resize
-    window.addEventListener('resize', () => {
-        svgGrids.forEach(grid => {
-            randomPositionItems(grid);
-        });
-    });
     
     // Animate section titles on scroll - faster and smoother
     const sectionTitles = document.querySelectorAll('.section-title');
