@@ -11,8 +11,8 @@
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 0;
 }
 
 body {
@@ -27,7 +27,7 @@ body {
 .signature-header {
     position: fixed;
     top: 30px;
-    left: 30px;
+    left: 40px;
     z-index: 1000;
     opacity: 0.3;
     transition: var(--transition);
@@ -135,21 +135,25 @@ body {
 
 /* SVG Grid */
 .svg-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 40px;
-    max-width: 900px;
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    height: 400px;
     margin: 0 auto;
 }
 
 .svg-item {
+    position: absolute;
+    width: 140px;
+    height: 140px;
     cursor: pointer;
     transition: var(--transition);
     opacity: 0;
 }
 
 .svg-item:hover {
-    transform: translateY(-10px) scale(1.05);
+    transform: scale(1.15);
+    z-index: 10;
 }
 
 .placeholder-svg {
@@ -174,9 +178,10 @@ body {
 
 /* Footer */
 .footer {
-    padding: 60px 20px;
+    padding: 80px 20px;
     text-align: center;
     background-color: transparent;
+    min-height: auto;
 }
 
 .back-to-top {
@@ -235,7 +240,12 @@ body {
 /* Responsive */
 @media (max-width: 768px) {
     .signature {
-        font-size: 36px;
+        font-size: 28px;
+    }
+    
+    .signature-header {
+        left: 20px;
+        top: 20px;
     }
     
     .section {
@@ -243,8 +253,12 @@ body {
     }
     
     .svg-grid {
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        gap: 30px;
+        height: 350px;
+    }
+    
+    .svg-item {
+        width: 100px;
+        height: 100px;
     }
     
     .section-title {

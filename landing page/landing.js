@@ -1,62 +1,62 @@
 // Initialize GSAP and ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
-// Random position generator for SVG items
-function randomPosition(index, total, container) {
+// Function to randomly position SVG items
+function randomPositionItems(container) {
+    const items = container.querySelectorAll('.svg-item');
     const containerWidth = container.offsetWidth;
     const containerHeight = container.offsetHeight;
-    const itemSize = 150;
+    const itemSize = 140; // Fixed item size
     
-    // Create grid-like zones to prevent too much overlap
-    const cols = 3;
-    const rows = Math.ceil(total / cols);
-    const col = index % cols;
-    const row = Math.floor(index / cols);
+    const positions = [];
     
-    const zoneWidth = containerWidth / cols;
-    const zoneHeight = containerHeight / rows;
-    
-    // Random position within zone with some padding
-    const x = col * zoneWidth + Math.random() * (zoneWidth - itemSize - 40) + 20;
-    const y = row * zoneHeight + Math.random() * (zoneHeight - itemSize - 40) + 20;
-    
-    return { x, y };
-}
-
-// Position SVG items randomly
-function positionSvgItems() {
-    const sections = document.querySelectorAll('.section');
-    
-    sections.forEach((section) => {
-        const svgGrid = section.querySelector('.svg-grid');
-        if (!svgGrid) return;
+    items.forEach((item, index) => {
+        let attempts = 0;
+        let positioned = false;
         
-        const svgItems = svgGrid.querySelectorAll('.svg-item');
-        
-        svgItems.forEach((item, index) => {
-            const pos = randomPosition(index, svgItems.length, svgGrid);
-            item.style.left = pos.x + 'px';
-            item.style.top = pos.y + 'px';
-        });
+        while (!positioned && attempts < 50) {
+            const x = Math.random() * (containerWidth - itemSize);
+            const y = Math.random() * (containerHeight - itemSize);
+            
+            // Check if position overlaps with existing items
+            let overlaps = false;
+            for (let pos of positions) {
+                const distance = Math.sqrt(Math.pow(x - pos.x, 2) + Math.pow(y - pos.y, 2));
+                if (distance < itemSize + 20) { // 20px minimum spacing
+                    overlaps = true;
+                    break;
+                }
+            }
+            
+            if (!overlaps) {
+                item.style.left = `${x}px`;
+                item.style.top = `${y}px`;
+                positions.push({ x, y });
+                positioned = true;
+            }
+            
+            attempts++;
+        }
     });
 }
 
 // Wait for DOM to load
 document.addEventListener('DOMContentLoaded', () => {
     
-    // Position items randomly
-    positionSvgItems();
-    
-    // Reposition on resize
-    let resizeTimeout;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-            positionSvgItems();
-        }, 250);
+    // Position all SVG items randomly
+    const svgGrids = document.querySelectorAll('.svg-grid');
+    svgGrids.forEach(grid => {
+        randomPositionItems(grid);
     });
     
-    // Animate section titles on scroll
+    // Reposition on window resize
+    window.addEventListener('resize', () => {
+        svgGrids.forEach(grid => {
+            randomPositionItems(grid);
+        });
+    });
+    
+    // Animate section titles on scroll - faster and smoother
     const sectionTitles = document.querySelectorAll('.section-title');
     
     sectionTitles.forEach((title) => {
@@ -72,15 +72,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 ease: 'power2.out',
                 scrollTrigger: {
                     trigger: title,
-                    start: 'top 80%',
-                    end: 'top 60%',
+                    start: 'top 75%',
                     toggleActions: 'play none none reverse'
                 }
             }
         );
     });
 
-    // Animate SVG items with stagger
+    // Animate SVG items with stagger - faster
     const sections = document.querySelectorAll('.section');
     
     sections.forEach((section) => {
@@ -90,18 +89,17 @@ document.addEventListener('DOMContentLoaded', () => {
             gsap.fromTo(svgItems,
                 {
                     opacity: 0,
-                    scale: 0.8
+                    scale: 0.7
                 },
                 {
                     opacity: 1,
                     scale: 1,
                     duration: 0.5,
                     stagger: 0.08,
-                    ease: 'power2.out',
+                    ease: 'back.out(1.4)',
                     scrollTrigger: {
                         trigger: section,
-                        start: 'top 70%',
-                        end: 'top 40%',
+                        start: 'top 65%',
                         toggleActions: 'play none none reverse'
                     }
                 }
@@ -109,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Animate humor text
+    // Animate humor text - faster
     const humorText = document.querySelector('.section-humor');
     if (humorText) {
         gsap.fromTo(humorText,
@@ -171,29 +169,25 @@ document.addEventListener('DOMContentLoaded', () => {
     // Smooth scroll for back to top
     document.querySelector('.back-to-top').addEventListener('click', (e) => {
         e.preventDefault();
-        document.documentElement.classList.add('smooth-scroll');
         window.scrollTo({
             top: 0,
             behavior: 'smooth'
         });
-        setTimeout(() => {
-            document.documentElement.classList.remove('smooth-scroll');
-        }, 1000);
     });
 
     // Parallax effect for signature
     gsap.to('.signature-header', {
-        y: 50,
+        y: 100,
         opacity: 0.1,
         scrollTrigger: {
             trigger: 'body',
             start: 'top top',
             end: 'bottom bottom',
-            scrub: true
+            scrub: 1
         }
     });
 
-    // Section transitions - fade out previous title when new one appears
+    // Section transitions - faster fade
     const sectionsWithTitles = [
         { section: '.skills-section', title: '.skills-section .section-title' },
         { section: '.projects-section', title: '.projects-section .section-title' },
@@ -211,17 +205,37 @@ document.addEventListener('DOMContentLoaded', () => {
                 onEnter: () => {
                     gsap.to(previous.title, {
                         opacity: 0.2,
-                        duration: 0.4
+                        duration: 0.3
                     });
                 },
                 onLeaveBack: () => {
                     gsap.to(previous.title, {
                         opacity: 1,
-                        duration: 0.4
+                        duration: 0.3
                     });
                 }
             });
         }
+    });
+
+    // Add hover effects for SVG items - quicker response
+    const allSvgItems = document.querySelectorAll('.svg-item');
+    allSvgItems.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            gsap.to(item, {
+                scale: 1.15,
+                duration: 0.25,
+                ease: 'power2.out'
+            });
+        });
+        
+        item.addEventListener('mouseleave', () => {
+            gsap.to(item, {
+                scale: 1,
+                duration: 0.25,
+                ease: 'power2.out'
+            });
+        });
     });
 
     console.log('🎨 Portfolio initialized with GSAP animations!');
